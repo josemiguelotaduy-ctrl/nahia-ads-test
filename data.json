@@ -1,15 +1,15 @@
 {
-  "generated": "2026-11-28 18:55",
+  "generated": "2026-11-29 00:20",
   "summary": {
     "total_spend": 892.35,
     "google_spend": 563.08,
     "meta_spend": 329.27,
-    "today_spend": 0.48,
+    "today_spend": 0.0,
     "daily_rate": 32.5,
     "net_sales": 4364.49,
     "orders": 63,
-    "test_clicks": 3165,
-    "meta_test_clicks": 1875,
+    "test_clicks": 3171,
+    "meta_test_clicks": 1881,
     "meta_test_atc": 184,
     "google_test_clicks": 1290
   },
@@ -209,6 +209,13 @@
       "meta_spend": 0.0,
       "net_sales": 130.2,
       "orders": 3
+    },
+    {
+      "d": "2026-11-29",
+      "google_spend": 0.0,
+      "meta_spend": 0.0,
+      "net_sales": 0.0,
+      "orders": 0
     }
   ],
   "google_campaigns": [
@@ -277,9 +284,9 @@
       "campaign": "M2_Nov2026_Retargeting_Warm_PanEU",
       "status": "ACTIVE",
       "daily_budget": 5.5,
-      "spend": 124.96,
-      "impr": 19920,
-      "clicks": 743,
+      "spend": 125.78,
+      "impr": 20077,
+      "clicks": 746,
       "atc": 93,
       "conv": 10,
       "value": 694.45
@@ -290,9 +297,9 @@
       "campaign": "M1_Nov2026_Prospecting_Tier1EU_Test",
       "status": "ACTIVE",
       "daily_budget": 7.0,
-      "spend": 197.2,
-      "impr": 30113,
-      "clicks": 1052,
+      "spend": 197.49,
+      "impr": 30181,
+      "clicks": 1055,
       "atc": 89,
       "conv": 10,
       "value": 676.0
@@ -317,9 +324,9 @@
       "name": "Ad_B1_FullCatalog_Copy1_EditorialHeritage",
       "adset": "ArmB_Catalog_FullSet_Dynamic_35Plus",
       "status": "ACTIVE",
-      "spend": 151.9,
-      "impr": 23647,
-      "clicks": 855,
+      "spend": 152.19,
+      "impr": 23715,
+      "clicks": 858,
       "atc": 89,
       "conv": 10,
       "value": 676.0
@@ -329,9 +336,9 @@
       "name": "Ad_R1_WarmDPA_Copy1_EffortlessElegance",
       "adset": "Warm_PanEU_30d_Retargeting",
       "status": "ACTIVE",
-      "spend": 112.43,
-      "impr": 18063,
-      "clicks": 679,
+      "spend": 113.25,
+      "impr": 18220,
+      "clicks": 682,
       "atc": 85,
       "conv": 10,
       "value": 694.45
