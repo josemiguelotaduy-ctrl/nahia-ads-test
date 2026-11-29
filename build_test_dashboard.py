@@ -88,6 +88,7 @@ def main():
             "fields": "spend",
             "time_increment": 1,
             "time_range": nov_rng,
+            "limit": 100,
             "access_token": mtok,
         })
         for r in http_json(u_day).get("data", []):
