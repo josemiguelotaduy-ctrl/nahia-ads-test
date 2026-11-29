@@ -1,16 +1,16 @@
 {
-  "generated": "2026-11-29 15:58",
+  "generated": "2026-11-29 23:05",
   "summary": {
-    "total_spend": 950.38,
+    "total_spend": 955.29,
     "google_spend": 587.77,
-    "meta_spend": 362.61,
-    "today_spend": 13.59,
+    "meta_spend": 367.52,
+    "today_spend": 18.5,
     "daily_rate": 32.5,
-    "net_sales": 4364.49,
-    "orders": 63,
-    "test_clicks": 3261,
-    "meta_test_clicks": 1924,
-    "meta_test_atc": 192,
+    "net_sales": 4562.29,
+    "orders": 66,
+    "test_clicks": 3292,
+    "meta_test_clicks": 1955,
+    "meta_test_atc": 231,
     "google_test_clicks": 1337
   },
   "daily": [
@@ -213,9 +213,9 @@
     {
       "d": "2026-11-29",
       "google_spend": 2.19,
-      "meta_spend": 11.4,
-      "net_sales": 0.0,
-      "orders": 0
+      "meta_spend": 16.31,
+      "net_sales": 197.8,
+      "orders": 3
     }
   ],
   "google_campaigns": [
@@ -284,12 +284,12 @@
       "campaign": "M2_Nov2026_Retargeting_Warm_PanEU",
       "status": "ACTIVE",
       "daily_budget": 5.5,
-      "spend": 130.39,
-      "impr": 20631,
-      "clicks": 762,
-      "atc": 97,
-      "conv": 10,
-      "value": 694.45
+      "spend": 133.03,
+      "impr": 21009,
+      "clicks": 782,
+      "atc": 116,
+      "conv": 11,
+      "value": 724.35
     },
     {
       "id": "120252159335070646",
@@ -297,10 +297,10 @@
       "campaign": "M1_Nov2026_Prospecting_Tier1EU_Test",
       "status": "ACTIVE",
       "daily_budget": 7.0,
-      "spend": 203.91,
-      "impr": 30904,
-      "clicks": 1082,
-      "atc": 93,
+      "spend": 206.18,
+      "impr": 31354,
+      "clicks": 1093,
+      "atc": 113,
       "conv": 10,
       "value": 676.0
     },
@@ -324,10 +324,10 @@
       "name": "Ad_B1_FullCatalog_Copy1_EditorialHeritage",
       "adset": "ArmB_Catalog_FullSet_Dynamic_35Plus",
       "status": "ACTIVE",
-      "spend": 158.61,
-      "impr": 24438,
-      "clicks": 885,
-      "atc": 93,
+      "spend": 160.88,
+      "impr": 24888,
+      "clicks": 896,
+      "atc": 113,
       "conv": 10,
       "value": 676.0
     },
@@ -336,12 +336,12 @@
       "name": "Ad_R1_WarmDPA_Copy1_EffortlessElegance",
       "adset": "Warm_PanEU_30d_Retargeting",
       "status": "ACTIVE",
-      "spend": 117.86,
-      "impr": 18774,
-      "clicks": 698,
-      "atc": 89,
-      "conv": 10,
-      "value": 694.45
+      "spend": 120.5,
+      "impr": 19152,
+      "clicks": 718,
+      "atc": 108,
+      "conv": 11,
+      "value": 724.35
     },
     {
       "id": "120252170347880646",
