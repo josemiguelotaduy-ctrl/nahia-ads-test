@@ -1,15 +1,15 @@
 {
-  "generated": "2026-11-30 02:53",
+  "generated": "2026-11-30 04:55",
   "summary": {
-    "total_spend": 956.2,
+    "total_spend": 956.41,
     "google_spend": 587.77,
-    "meta_spend": 368.43,
-    "today_spend": 0.58,
+    "meta_spend": 368.64,
+    "today_spend": 0.79,
     "daily_rate": 32.5,
     "net_sales": 4606.19,
     "orders": 67,
-    "test_clicks": 3298,
-    "meta_test_clicks": 1961,
+    "test_clicks": 3303,
+    "meta_test_clicks": 1966,
     "meta_test_atc": 232,
     "google_test_clicks": 1337
   },
@@ -220,7 +220,7 @@
     {
       "d": "2026-11-30",
       "google_spend": 0.0,
-      "meta_spend": 0.58,
+      "meta_spend": 0.79,
       "net_sales": 0.0,
       "orders": 0
     }
@@ -291,9 +291,9 @@
       "campaign": "M2_Nov2026_Retargeting_Warm_PanEU",
       "status": "ACTIVE",
       "daily_budget": 5.5,
-      "spend": 133.45,
-      "impr": 21108,
-      "clicks": 783,
+      "spend": 133.51,
+      "impr": 21129,
+      "clicks": 784,
       "atc": 116,
       "conv": 11,
       "value": 724.35
@@ -304,9 +304,9 @@
       "campaign": "M1_Nov2026_Prospecting_Tier1EU_Test",
       "status": "ACTIVE",
       "daily_budget": 7.0,
-      "spend": 206.67,
-      "impr": 31417,
-      "clicks": 1098,
+      "spend": 206.82,
+      "impr": 31437,
+      "clicks": 1102,
       "atc": 114,
       "conv": 10,
       "value": 676.0
@@ -331,9 +331,9 @@
       "name": "Ad_B1_FullCatalog_Copy1_EditorialHeritage",
       "adset": "ArmB_Catalog_FullSet_Dynamic_35Plus",
       "status": "ACTIVE",
-      "spend": 161.37,
-      "impr": 24951,
-      "clicks": 901,
+      "spend": 161.52,
+      "impr": 24971,
+      "clicks": 905,
       "atc": 114,
       "conv": 10,
       "value": 676.0
@@ -343,9 +343,9 @@
       "name": "Ad_R1_WarmDPA_Copy1_EffortlessElegance",
       "adset": "Warm_PanEU_30d_Retargeting",
       "status": "ACTIVE",
-      "spend": 120.92,
-      "impr": 19251,
-      "clicks": 719,
+      "spend": 120.98,
+      "impr": 19272,
+      "clicks": 720,
       "atc": 108,
       "conv": 11,
       "value": 724.35
