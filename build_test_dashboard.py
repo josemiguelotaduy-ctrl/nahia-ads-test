@@ -17,7 +17,8 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ENV_PATH = os.path.join(ROOT, "..", ".env")
 TZ = ZoneInfo("Europe/Madrid")
-START_DATE = "2026-11-01"
+HARD_CAP_EUR = 1000.00
+SAFETY_TRIGGER_EUR = 980.00
 
 
 def load_env():
@@ -39,18 +40,18 @@ def http_json(url, data=None, headers=None):
 
 def main():
     env = load_env()
-    today_str = dt.datetime.now(TZ).date().isoformat()
-    if today_str < START_DATE:
-        today_str = START_DATE
+    now_dt = dt.datetime.now(TZ).date()
+    today_str = now_dt.isoformat()
+    start_date = now_dt.replace(day=1).isoformat()
 
     daily = defaultdict(lambda: {"google_spend": 0.0, "meta_spend": 0.0, "net_sales": 0.0, "orders": 0})
-    d_cur = dt.date.fromisoformat(START_DATE)
+    d_cur = dt.date.fromisoformat(start_date)
     d_end = dt.date.fromisoformat(today_str)
     while d_cur <= d_end:
         _ = daily[d_cur.isoformat()]
         d_cur += dt.timedelta(days=1)
 
-    # 1. Fetch November Shopify sales via ShopifyQL (takes ~1s)
+    # 1. Fetch current month Shopify sales via ShopifyQL (takes ~1s)
     try:
         store = env["SHOPIFY_STORE"]
         tok = http_json(
@@ -61,7 +62,7 @@ def main():
                 "client_secret": env["SHOPIFY_CLIENT_SECRET"],
             }).encode(),
         )["access_token"]
-        q_sql = f'{{ shopifyqlQuery(query: "FROM sales SHOW orders, net_sales, shipping_charges, total_sales TIMESERIES day SINCE {START_DATE} UNTIL today") {{ tableData {{ rows }} }} }}'
+        q_sql = f'{{ shopifyqlQuery(query: "FROM sales SHOW orders, net_sales, shipping_charges, total_sales TIMESERIES day SINCE {start_date} UNTIL today") {{ tableData {{ rows }} }} }}'
         res_s = http_json(
             f"https://{store}/admin/api/2025-10/graphql.json",
             json.dumps({"query": q_sql}).encode(),
@@ -70,17 +71,17 @@ def main():
         rows = (((res_s.get("data") or {}).get("shopifyqlQuery") or {}).get("tableData") or {}).get("rows", [])
         for r in rows:
             d_s = r["day"]
-            if d_s >= START_DATE:
+            if d_s >= start_date:
                 daily[d_s]["orders"] = int(float(r.get("orders", 0)))
                 daily[d_s]["net_sales"] = round(float(r.get("net_sales", 0)) + float(r.get("shipping_charges", 0)), 2)
     except Exception as e:
         print("Shopify fetch warning:", e)
 
-    # 2. Fetch Meta Ads (Account daily spend in Nov + AdSets + 8 Westwing Ads)
+    # 2. Fetch Meta Ads (Account daily spend in current month + AdSets + Ads)
     meta_adsets = []
     meta_ads = []
     try:
-        nov_rng = json.dumps({"since": START_DATE, "until": today_str})
+        nov_rng = json.dumps({"since": start_date, "until": today_str})
         act = env["META_AD_ACCOUNT_ID"]
         mtok = env["META_ACCESS_TOKEN"]
         # Daily account spend
@@ -179,7 +180,7 @@ def main():
             raw_csv = urllib.request.urlopen(sheet_url, timeout=30).read().decode("utf-8")
             for r in csv.DictReader(io.StringIO(raw_csv)):
                 d_s = r.get("date", "")
-                if d_s >= START_DATE and d_s <= today_str:
+                if d_s >= start_date and d_s <= today_str:
                     c_name = r.get("campaign", "")
                     cost = float(r.get("cost", 0) or 0)
                     clicks = int(float(r.get("clicks", 0) or 0))
@@ -200,7 +201,7 @@ def main():
                             "id": "sheet_" + c_name,
                             "name": c_name,
                             "status": "ENABLED" if is_active_shop else "PAUSED",
-                            "daily_budget": 20.0 if is_active_shop else 0.0,
+                            "daily_budget": 18.0 if is_active_shop else 0.0,
                             "spend": round(cost, 2),
                             "impr": impr,
                             "clicks": clicks,
@@ -225,8 +226,8 @@ def main():
             "login-customer-id": "4863032592",
             "Content-Type": "application/json",
         }
-        # Daily account spend in Nov
-        q_day = f"SELECT segments.date, metrics.cost_micros FROM customer WHERE segments.date BETWEEN '{START_DATE}' AND '{today_str}'"
+        # Daily account spend in current month
+        q_day = f"SELECT segments.date, metrics.cost_micros FROM customer WHERE segments.date BETWEEN '{start_date}' AND '{today_str}'"
         api_daily_sp = {}
         for row in http_json(f"https://googleads.googleapis.com/v26/customers/{cid}/googleAds:search",
                              data=json.dumps({"query": q_day}).encode(), headers=g_headers).get("results", []):
@@ -240,7 +241,7 @@ def main():
         q_cm = "SELECT campaign.id, campaign.name, campaign.status, campaign_budget.amount_micros FROM campaign WHERE campaign.id IN (24326203832, 24417748931, 24417749450, 24417751670) AND campaign.status != 'REMOVED'"
         res_cm = http_json(f"https://googleads.googleapis.com/v26/customers/{cid}/googleAds:search",
                            data=json.dumps({"query": q_cm}).encode(), headers=g_headers).get("results", [])
-        q_cmet = f"SELECT campaign.id, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions, metrics.conversions_value FROM campaign WHERE campaign.id IN (24326203832, 24417748931, 24417749450, 24417751670) AND segments.date BETWEEN '{START_DATE}' AND '{today_str}'"
+        q_cmet = f"SELECT campaign.id, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions, metrics.conversions_value FROM campaign WHERE campaign.id IN (24326203832, 24417748931, 24417749450, 24417751670) AND segments.date BETWEEN '{start_date}' AND '{today_str}'"
         res_cmet = http_json(f"https://googleads.googleapis.com/v26/customers/{cid}/googleAds:search",
                              data=json.dumps({"query": q_cmet}).encode(), headers=g_headers).get("results", [])
         c_map = defaultdict(lambda: {"spend": 0.0, "impr": 0, "clicks": 0, "conv": 0.0, "value": 0.0})
@@ -272,7 +273,7 @@ def main():
         q_agm = "SELECT campaign.name, ad_group.id, ad_group.name, ad_group.status FROM ad_group WHERE campaign.name LIKE '%Nov2026%' AND ad_group.status != 'REMOVED'"
         res_agm = http_json(f"https://googleads.googleapis.com/v26/customers/{cid}/googleAds:search",
                             data=json.dumps({"query": q_agm}).encode(), headers=g_headers).get("results", [])
-        q_agmet = f"SELECT ad_group.id, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions, metrics.conversions_value FROM ad_group WHERE campaign.name LIKE '%Nov2026%' AND segments.date BETWEEN '{START_DATE}' AND '{today_str}'"
+        q_agmet = f"SELECT ad_group.id, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions, metrics.conversions_value FROM ad_group WHERE campaign.name LIKE '%Nov2026%' AND segments.date BETWEEN '{start_date}' AND '{today_str}'"
         res_agmet = http_json(f"https://googleads.googleapis.com/v26/customers/{cid}/googleAds:search",
                               data=json.dumps({"query": q_agmet}).encode(), headers=g_headers).get("results", [])
         ag_map = defaultdict(lambda: {"spend": 0.0, "impr": 0, "clicks": 0, "conv": 0.0, "value": 0.0})
@@ -302,7 +303,7 @@ def main():
         q_adm = "SELECT ad_group.name, ad_group_ad.ad.id, ad_group_ad.status, ad_group_ad.ad.final_urls, ad_group_ad.ad.responsive_search_ad.headlines, ad_group_ad.ad.responsive_search_ad.path1, ad_group_ad.ad.responsive_search_ad.path2 FROM ad_group_ad WHERE campaign.name = 'G2_Nov2026_Search_LuxuryBrands_Exact' AND ad_group_ad.status != 'REMOVED'"
         res_adm = http_json(f"https://googleads.googleapis.com/v26/customers/{cid}/googleAds:search",
                             data=json.dumps({"query": q_adm}).encode(), headers=g_headers).get("results", [])
-        q_admet = f"SELECT ad_group_ad.ad.id, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions, metrics.conversions_value FROM ad_group_ad WHERE campaign.name = 'G2_Nov2026_Search_LuxuryBrands_Exact' AND segments.date BETWEEN '{START_DATE}' AND '{today_str}'"
+        q_admet = f"SELECT ad_group_ad.ad.id, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions, metrics.conversions_value FROM ad_group_ad WHERE campaign.name = 'G2_Nov2026_Search_LuxuryBrands_Exact' AND segments.date BETWEEN '{start_date}' AND '{today_str}'"
         res_admet = http_json(f"https://googleads.googleapis.com/v26/customers/{cid}/googleAds:search",
                               data=json.dumps({"query": q_admet}).encode(), headers=g_headers).get("results", [])
         gad_map = defaultdict(lambda: {"spend": 0.0, "impr": 0, "clicks": 0, "conv": 0.0, "value": 0.0})
@@ -344,6 +345,25 @@ def main():
     today_row = daily[today_str]
     today_spend = round(today_row["google_spend"] + today_row["meta_spend"], 2)
 
+    # 24/7 Hourly Cloud €1,000.00 Circuit Breaker (runs every hour via GitHub Actions)
+    if tot_spend >= SAFETY_TRIGGER_EUR:
+        try:
+            act = env["META_AD_ACCOUNT_ID"]
+            mtok = env["META_ACCESS_TOKEN"]
+            camps = http_json(f"https://graph.facebook.com/v21.0/{act}/campaigns?" + urllib.parse.urlencode({
+                "fields": "id,name,status",
+                "access_token": mtok,
+            })).get("data", [])
+            for c in camps:
+                if c.get("status") == "ACTIVE":
+                    http_json(
+                        f"https://graph.facebook.com/v21.0/{c['id']}",
+                        data=urllib.parse.urlencode({"access_token": mtok, "status": "PAUSED"}).encode(),
+                    )
+                    print(f"[CLOUD BUDGET GUARD] Paused Meta Campaign {c['name']} at MTD €{tot_spend:.2f}")
+        except Exception as e:
+            print("Cloud budget guard warning:", e)
+
     m_test_clicks = sum(a["clicks"] for a in meta_adsets)
     m_test_atc = sum(a["atc"] for a in meta_adsets)
     g_test_clicks = sum(c["clicks"] for c in google_campaigns)
@@ -355,7 +375,7 @@ def main():
             "google_spend": g_spend,
             "meta_spend": m_spend,
             "today_spend": today_spend,
-            "daily_rate": 32.50,
+            "daily_rate": 32.00,
             "net_sales": round(sum(x["net_sales"] for x in daily_list), 2),
             "orders": sum(x["orders"] for x in daily_list),
             "test_clicks": m_test_clicks + g_test_clicks,

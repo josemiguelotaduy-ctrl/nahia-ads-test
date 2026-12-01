@@ -52,7 +52,7 @@ def build_report():
     return "\n".join([
         "🏛 <b>Nahia Home · Resumen del Día</b>",
         "",
-        f"💰 <b>Ventas Nov:</b> {net_sales:.0f} € ({orders} pedidos)",
+        f"💰 <b>Ventas Mes:</b> {net_sales:.0f} € ({orders} pedidos)",
         f"💸 <b>Gastado:</b> {tot_spend:.2f} € de 1.000 € <i>(quedan {rem:.0f} €)</i>",
         "",
         "🏆 <b>Cómo va el Test:</b>",
