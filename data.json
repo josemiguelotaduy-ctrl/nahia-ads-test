@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-03 21:30",
+  "generated": "2026-12-04 00:34",
   "summary": {
-    "total_spend": 83.64,
+    "total_spend": 85.83,
     "google_spend": 45.64,
-    "meta_spend": 38.0,
-    "today_spend": 11.87,
+    "meta_spend": 40.19,
+    "today_spend": 0.11,
     "daily_rate": 32.0,
     "net_sales": 802.29,
     "orders": 9,
-    "test_clicks": 285,
-    "meta_test_clicks": 223,
+    "test_clicks": 300,
+    "meta_test_clicks": 238,
     "meta_test_atc": 13,
     "google_test_clicks": 62
   },
@@ -31,9 +31,16 @@
     {
       "d": "2026-12-03",
       "google_spend": 2.01,
-      "meta_spend": 9.86,
+      "meta_spend": 11.94,
       "net_sales": 448.08,
       "orders": 3
+    },
+    {
+      "d": "2026-12-04",
+      "google_spend": 0.0,
+      "meta_spend": 0.11,
+      "net_sales": 0.0,
+      "orders": 0
     }
   ],
   "google_campaigns": [
@@ -58,9 +65,9 @@
       "campaign": "M2_Nov2026_Retargeting_Warm_PanEU",
       "status": "ACTIVE",
       "daily_budget": 6.0,
-      "spend": 15.26,
-      "impr": 2392,
-      "clicks": 105,
+      "spend": 16.24,
+      "impr": 2567,
+      "clicks": 116,
       "atc": 4,
       "conv": 0,
       "value": 0.0
@@ -71,9 +78,9 @@
       "campaign": "M1_Nov2026_Prospecting_Tier1EU_Test",
       "status": "ACTIVE",
       "daily_budget": 8.0,
-      "spend": 22.74,
-      "impr": 3622,
-      "clicks": 118,
+      "spend": 23.95,
+      "impr": 3830,
+      "clicks": 122,
       "atc": 9,
       "conv": 1,
       "value": 153.0
@@ -98,9 +105,9 @@
       "name": "Ad_B1_FullCatalog_Copy1_EditorialHeritage",
       "adset": "ArmB_Catalog_FullSet_Dynamic_35Plus",
       "status": "ACTIVE",
-      "spend": 22.65,
-      "impr": 3617,
-      "clicks": 118,
+      "spend": 23.86,
+      "impr": 3825,
+      "clicks": 122,
       "atc": 9,
       "conv": 1,
       "value": 153.0
@@ -110,9 +117,9 @@
       "name": "Ad_R1_WarmDPA_Copy1_EffortlessElegance",
       "adset": "Warm_PanEU_30d_Retargeting",
       "status": "ACTIVE",
-      "spend": 15.26,
-      "impr": 2392,
-      "clicks": 105,
+      "spend": 16.24,
+      "impr": 2567,
+      "clicks": 116,
       "atc": 4,
       "conv": 0,
       "value": 0.0
