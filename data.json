@@ -1,16 +1,16 @@
 {
-  "generated": "2026-12-04 13:49",
+  "generated": "2026-12-04 22:21",
   "summary": {
-    "total_spend": 116.28,
+    "total_spend": 122.54,
     "google_spend": 66.9,
-    "meta_spend": 49.38,
-    "today_spend": 13.46,
+    "meta_spend": 55.64,
+    "today_spend": 19.72,
     "daily_rate": 32.0,
-    "net_sales": 973.3,
-    "orders": 11,
-    "test_clicks": 421,
-    "meta_test_clicks": 322,
-    "meta_test_atc": 17,
+    "net_sales": 1078.2,
+    "orders": 12,
+    "test_clicks": 475,
+    "meta_test_clicks": 376,
+    "meta_test_atc": 20,
     "google_test_clicks": 99
   },
   "daily": [
@@ -38,9 +38,9 @@
     {
       "d": "2026-12-04",
       "google_spend": 4.23,
-      "meta_spend": 9.23,
-      "net_sales": 171.01,
-      "orders": 2
+      "meta_spend": 15.49,
+      "net_sales": 275.91,
+      "orders": 3
     }
   ],
   "google_campaigns": [
@@ -65,9 +65,9 @@
       "campaign": "M2_Nov2026_Retargeting_Warm_PanEU",
       "status": "ACTIVE",
       "daily_budget": 6.0,
-      "spend": 20.42,
-      "impr": 3300,
-      "clicks": 147,
+      "spend": 23.25,
+      "impr": 3903,
+      "clicks": 173,
       "atc": 4,
       "conv": 0,
       "value": 0.0
@@ -78,10 +78,10 @@
       "campaign": "M1_Nov2026_Prospecting_Tier1EU_Test",
       "status": "ACTIVE",
       "daily_budget": 8.0,
-      "spend": 28.96,
-      "impr": 4837,
-      "clicks": 175,
-      "atc": 13,
+      "spend": 32.39,
+      "impr": 5425,
+      "clicks": 203,
+      "atc": 16,
       "conv": 1,
       "value": 153.0
     },
@@ -105,10 +105,10 @@
       "name": "Ad_B1_FullCatalog_Copy1_EditorialHeritage",
       "adset": "ArmB_Catalog_FullSet_Dynamic_35Plus",
       "status": "ACTIVE",
-      "spend": 28.87,
-      "impr": 4832,
-      "clicks": 175,
-      "atc": 13,
+      "spend": 32.3,
+      "impr": 5420,
+      "clicks": 203,
+      "atc": 16,
       "conv": 1,
       "value": 153.0
     },
@@ -117,9 +117,9 @@
       "name": "Ad_R1_WarmDPA_Copy1_EffortlessElegance",
       "adset": "Warm_PanEU_30d_Retargeting",
       "status": "ACTIVE",
-      "spend": 20.42,
-      "impr": 3300,
-      "clicks": 147,
+      "spend": 23.25,
+      "impr": 3903,
+      "clicks": 173,
       "atc": 4,
       "conv": 0,
       "value": 0.0
