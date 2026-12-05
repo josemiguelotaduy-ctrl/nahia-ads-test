@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-04 22:21",
+  "generated": "2026-12-05 03:22",
   "summary": {
-    "total_spend": 122.54,
+    "total_spend": 124.15,
     "google_spend": 66.9,
-    "meta_spend": 55.64,
-    "today_spend": 19.72,
+    "meta_spend": 57.25,
+    "today_spend": 0.45,
     "daily_rate": 32.0,
-    "net_sales": 1078.2,
-    "orders": 12,
-    "test_clicks": 475,
-    "meta_test_clicks": 376,
+    "net_sales": 1188.9,
+    "orders": 13,
+    "test_clicks": 487,
+    "meta_test_clicks": 388,
     "meta_test_atc": 20,
     "google_test_clicks": 99
   },
@@ -38,9 +38,16 @@
     {
       "d": "2026-12-04",
       "google_spend": 4.23,
-      "meta_spend": 15.49,
-      "net_sales": 275.91,
-      "orders": 3
+      "meta_spend": 16.65,
+      "net_sales": 386.61,
+      "orders": 4
+    },
+    {
+      "d": "2026-12-05",
+      "google_spend": 0.0,
+      "meta_spend": 0.45,
+      "net_sales": 0.0,
+      "orders": 0
     }
   ],
   "google_campaigns": [
@@ -65,9 +72,9 @@
       "campaign": "M2_Nov2026_Retargeting_Warm_PanEU",
       "status": "ACTIVE",
       "daily_budget": 6.0,
-      "spend": 23.25,
-      "impr": 3903,
-      "clicks": 173,
+      "spend": 24.17,
+      "impr": 4029,
+      "clicks": 177,
       "atc": 4,
       "conv": 0,
       "value": 0.0
@@ -78,9 +85,9 @@
       "campaign": "M1_Nov2026_Prospecting_Tier1EU_Test",
       "status": "ACTIVE",
       "daily_budget": 8.0,
-      "spend": 32.39,
-      "impr": 5425,
-      "clicks": 203,
+      "spend": 33.08,
+      "impr": 5560,
+      "clicks": 211,
       "atc": 16,
       "conv": 1,
       "value": 153.0
@@ -105,9 +112,9 @@
       "name": "Ad_B1_FullCatalog_Copy1_EditorialHeritage",
       "adset": "ArmB_Catalog_FullSet_Dynamic_35Plus",
       "status": "ACTIVE",
-      "spend": 32.3,
-      "impr": 5420,
-      "clicks": 203,
+      "spend": 32.99,
+      "impr": 5555,
+      "clicks": 211,
       "atc": 16,
       "conv": 1,
       "value": 153.0
@@ -117,9 +124,9 @@
       "name": "Ad_R1_WarmDPA_Copy1_EffortlessElegance",
       "adset": "Warm_PanEU_30d_Retargeting",
       "status": "ACTIVE",
-      "spend": 23.25,
-      "impr": 3903,
-      "clicks": 173,
+      "spend": 24.17,
+      "impr": 4029,
+      "clicks": 177,
       "atc": 4,
       "conv": 0,
       "value": 0.0
