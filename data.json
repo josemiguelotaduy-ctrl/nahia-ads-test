@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-06 03:56",
+  "generated": "2026-12-06 12:28",
   "summary": {
-    "total_spend": 155.17,
-    "google_spend": 84.24,
-    "meta_spend": 70.93,
-    "today_spend": 1.47,
+    "total_spend": 193.35,
+    "google_spend": 114.67,
+    "meta_spend": 78.68,
+    "today_spend": 21.07,
     "daily_rate": 32.0,
-    "net_sales": 1405.92,
-    "orders": 15,
-    "test_clicks": 602,
-    "meta_test_clicks": 481,
-    "meta_test_atc": 24,
-    "google_test_clicks": 121
+    "net_sales": 1550.62,
+    "orders": 18,
+    "test_clicks": 697,
+    "meta_test_clicks": 530,
+    "meta_test_atc": 34,
+    "google_test_clicks": 167
   },
   "daily": [
     {
@@ -44,17 +44,17 @@
     },
     {
       "d": "2026-12-05",
-      "google_spend": 0.59,
+      "google_spend": 19.17,
       "meta_spend": 12.66,
       "net_sales": 217.02,
       "orders": 2
     },
     {
       "d": "2026-12-06",
-      "google_spend": 0.0,
-      "meta_spend": 1.47,
-      "net_sales": 0.0,
-      "orders": 0
+      "google_spend": 11.85,
+      "meta_spend": 9.22,
+      "net_sales": 144.7,
+      "orders": 3
     }
   ],
   "google_campaigns": [
@@ -63,9 +63,9 @@
       "name": "Sales-Shopping-1",
       "status": "ENABLED",
       "daily_budget": 18.0,
-      "spend": 84.24,
-      "impr": 8697,
-      "clicks": 121,
+      "spend": 114.66999999999999,
+      "impr": 12544,
+      "clicks": 167,
       "conv": 8.97,
       "value": 692.4499999999999
     }
@@ -79,12 +79,12 @@
       "campaign": "M2_Nov2026_Retargeting_Warm_PanEU",
       "status": "ACTIVE",
       "daily_budget": 6.0,
-      "spend": 30.38,
-      "impr": 5019,
-      "clicks": 208,
-      "atc": 7,
-      "conv": 0,
-      "value": 0.0
+      "spend": 34.01,
+      "impr": 5385,
+      "clicks": 234,
+      "atc": 17,
+      "conv": 1,
+      "value": 73.9
     },
     {
       "id": "120252159335070646",
@@ -92,9 +92,9 @@
       "campaign": "M1_Nov2026_Prospecting_Tier1EU_Test",
       "status": "ACTIVE",
       "daily_budget": 8.0,
-      "spend": 40.55,
-      "impr": 6601,
-      "clicks": 273,
+      "spend": 44.67,
+      "impr": 7090,
+      "clicks": 296,
       "atc": 17,
       "conv": 1,
       "value": 153.0
@@ -119,9 +119,9 @@
       "name": "Ad_B1_FullCatalog_Copy1_EditorialHeritage",
       "adset": "ArmB_Catalog_FullSet_Dynamic_35Plus",
       "status": "ACTIVE",
-      "spend": 40.45,
-      "impr": 6595,
-      "clicks": 273,
+      "spend": 44.57,
+      "impr": 7084,
+      "clicks": 296,
       "atc": 17,
       "conv": 1,
       "value": 153.0
@@ -131,12 +131,12 @@
       "name": "Ad_R1_WarmDPA_Copy1_EffortlessElegance",
       "adset": "Warm_PanEU_30d_Retargeting",
       "status": "ACTIVE",
-      "spend": 30.38,
-      "impr": 5019,
-      "clicks": 208,
-      "atc": 7,
-      "conv": 0,
-      "value": 0.0
+      "spend": 34.01,
+      "impr": 5385,
+      "clicks": 234,
+      "atc": 17,
+      "conv": 1,
+      "value": 73.9
     },
     {
       "id": "120252676960020646",
