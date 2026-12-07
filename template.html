@@ -189,7 +189,7 @@ function render(){
   const cards = [
     ["Gasto Acumulado Mes", eur(S.total_spend), `Google: ${eur(S.google_spend)} · Meta: ${eur(S.meta_spend)}`],
     ["Presupuesto Restante (s/ 1.000 €)", eur(rem), `${pct.toFixed(1)}% consumido · Guardián 24/7 activo`],
-    ["Ritmo Diario Configurado", eur(S.daily_rate) + "/día", "Google: 18,00 €/día · Meta: 14,00 €/día"],
+    ["Ritmo Diario Configurado", eur(S.daily_rate) + "/día", "Google: 18,00 €/día · Meta: 13,50 €/día"],
     ["Ventas Shopify Mes", eur(S.net_sales), `${S.orders} pedidos · ROAS Global: ${S.total_spend?(S.net_sales/S.total_spend).toFixed(2)+"x":"–"}`, S.net_sales>=S.total_spend*2.5?"pos":""],
     ["Tráfico Campañas", `${S.test_clicks} clics`, `Meta: ${S.meta_test_clicks} clics (${S.meta_test_atc} ATC) · Google: ${S.google_test_clicks} clics`]
   ];

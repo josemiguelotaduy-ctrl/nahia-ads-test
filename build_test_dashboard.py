@@ -113,7 +113,7 @@ def main():
         }
         for a in as_data:
             cname = (a.get("campaign") or {}).get("name", "")
-            if "Nov2026" in cname:
+            if "Nov2026" in cname or "Dec2026" in cname:
                 ins = ins_as_map.get(a["id"], {})
                 act_m = {x["action_type"]: float(x["value"]) for x in ins.get("actions", [])}
                 av_m = {x["action_type"]: float(x["value"]) for x in ins.get("action_values", [])}
@@ -149,7 +149,7 @@ def main():
         }
         for ad in ads_data:
             cname = (ad.get("campaign") or {}).get("name", "")
-            if "Nov2026" in cname:
+            if "Nov2026" in cname or "Dec2026" in cname:
                 ins = ins_ad_map.get(ad["id"], {})
                 act_m = {x["action_type"]: float(x["value"]) for x in ins.get("actions", [])}
                 av_m = {x["action_type"]: float(x["value"]) for x in ins.get("action_values", [])}
@@ -375,7 +375,7 @@ def main():
             "google_spend": g_spend,
             "meta_spend": m_spend,
             "today_spend": today_spend,
-            "daily_rate": 32.00,
+            "daily_rate": 31.50,
             "net_sales": round(sum(x["net_sales"] for x in daily_list), 2),
             "orders": sum(x["orders"] for x in daily_list),
             "test_clicks": m_test_clicks + g_test_clicks,
