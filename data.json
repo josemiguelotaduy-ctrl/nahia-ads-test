@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07 02:43",
+  "generated": "2026-12-07 02:48",
   "summary": {
     "total_spend": 201.77,
     "google_spend": 114.67,
@@ -99,8 +99,8 @@
       "campaign": "M1_Nov2026_Prospecting_Tier1EU_Test",
       "status": "ACTIVE",
       "daily_budget": 8.0,
-      "spend": 49.66,
-      "impr": 8057,
+      "spend": 49.72,
+      "impr": 8059,
       "clicks": 333,
       "atc": 19,
       "conv": 1,
@@ -126,8 +126,8 @@
       "name": "Ad_B1_FullCatalog_Copy1_EditorialHeritage",
       "adset": "ArmB_Catalog_FullSet_Dynamic_35Plus",
       "status": "ACTIVE",
-      "spend": 49.56,
-      "impr": 8051,
+      "spend": 49.62,
+      "impr": 8053,
       "clicks": 333,
       "atc": 19,
       "conv": 1,
