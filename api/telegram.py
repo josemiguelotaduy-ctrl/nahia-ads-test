@@ -1,4 +1,5 @@
 from http.server import BaseHTTPRequestHandler
+import calendar
 import datetime as dt
 import json
 import os
@@ -8,6 +9,8 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data.json")
+TZ = ZoneInfo("Europe/Madrid")
+
 
 def send_reply(bot_token, chat_id, text):
     url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
@@ -20,53 +23,23 @@ def send_reply(bot_token, chat_id, text):
     req = urllib.request.Request(url, data=payload)
     urllib.request.urlopen(req, timeout=15)
 
+
 def meta_set_status(env, obj_id, status):
     url = f"https://graph.facebook.com/v21.0/{obj_id}"
     data = urllib.parse.urlencode({"access_token": env.get("META_ACCESS_TOKEN", ""), "status": status}).encode()
     req = urllib.request.Request(url, data=data)
     return json.load(urllib.request.urlopen(req, timeout=15))
 
-def google_headers(env):
-    tok_data = urllib.parse.urlencode({
-        "client_id": env.get("GOOGLE_ADS_CLIENT_ID", ""),
-        "client_secret": env.get("GOOGLE_ADS_CLIENT_SECRET", ""),
-        "refresh_token": env.get("GOOGLE_ADS_REFRESH_TOKEN", ""),
-        "grant_type": "refresh_token",
-    }).encode()
-    g_tok = json.load(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=tok_data)))["access_token"]
-    return {
-        "Authorization": f"Bearer {g_tok}",
-        "developer-token": env.get("GOOGLE_ADS_DEVELOPER_TOKEN", ""),
-        "login-customer-id": "4863032592",
-        "Content-Type": "application/json",
-    }
-
-def google_set_status(env, camp_id, status):
-    cid = env.get("GOOGLE_ADS_CUSTOMER_ID", "9529309545").replace("-", "")
-    ops = [{
-        "campaignOperation": {
-            "update": {"resourceName": f"customers/{cid}/campaigns/{camp_id}", "status": status},
-            "updateMask": "status",
-        }
-    }]
-    req = urllib.request.Request(
-        f"https://googleads.googleapis.com/v26/customers/{cid}/googleAds:mutate",
-        data=json.dumps({"operations": ops}).encode(),
-        headers=google_headers(env)
-    )
-    return json.load(urllib.request.urlopen(req, timeout=15))
 
 def get_fresh_data():
-    # 1. Try live GitHub raw with cache-busting timestamp
     try:
         t_now = int(dt.datetime.now().timestamp())
         url = f"https://raw.githubusercontent.com/josemiguelotaduy-ctrl/nahia-ads-test/main/data.json?_t={t_now}"
         req = urllib.request.Request(url, headers={"User-Agent": "NahiaTelegramBot"})
-        with urllib.request.urlopen(req, timeout=4) as resp:
+        with urllib.request.urlopen(req, timeout=5) as resp:
             return json.load(resp)
     except Exception:
         pass
-    # 2. Fallback to bundled local data.json
     if os.path.exists(DATA_PATH):
         try:
             with open(DATA_PATH) as f:
@@ -75,9 +48,14 @@ def get_fresh_data():
             pass
     return {}
 
+
 def build_live_context(d):
     if not d:
-        return "Gasto y métricas sincronizándose actualmente."
+        return "Sin datos sincronizados todavía."
+
+    now = dt.datetime.now(TZ)
+    days_in_month = calendar.monthrange(now.year, now.month)[1]
+    days_left = max(0, days_in_month - now.day)
 
     s = d.get("summary", {})
     m_as = d.get("meta_adsets", [])
@@ -86,170 +64,167 @@ def build_live_context(d):
     daily = d.get("daily", [])
 
     tot_spend = float(s.get("total_spend", 0))
-    today_spend = float(s.get("today_spend", 0))
+    g_spend = float(s.get("google_spend", 0))
+    m_spend = float(s.get("meta_spend", 0))
     net_sales = float(s.get("net_sales", 0))
     orders = int(s.get("orders", 0))
-    test_clicks = int(s.get("test_clicks", 0))
-    roas = (net_sales / tot_spend) if tot_spend > 0 else 0
-
-    ma = next((a for a in m_as if "ArmA" in a.get("name", "")), {"clicks": 0, "spend": 0, "conv": 0, "atc": 0, "value": 0, "daily_budget": 0, "status": "PAUSED"})
-    mb = next((a for a in m_as if "ArmB" in a.get("name", "")), {"clicks": 0, "spend": 0, "conv": 0, "atc": 0, "value": 0, "daily_budget": 7.0, "status": "ACTIVE"})
-    ret = next((a for a in m_as if "Retargeting" in a.get("name", "")), {"clicks": 0, "spend": 0, "conv": 0, "atc": 0, "value": 0, "daily_budget": 5.5, "status": "ACTIVE"})
-
-    mb_roas = (float(mb.get("value", 0)) / float(mb.get("spend", 1))) if float(mb.get("spend", 0)) > 0 else 0
-    ret_roas = (float(ret.get("value", 0)) / float(ret.get("spend", 1))) if float(ret.get("spend", 0)) > 0 else 0
-
-    g_orig = next((c for c in g_c if "Sales-Shopping-1" in c.get("name", "")), {"clicks": 0, "spend": 0, "conv": 0, "value": 0, "daily_budget": 20.0})
-    g_orig_roas = (float(g_orig.get("value", 0)) / float(g_orig.get("spend", 1))) if float(g_orig.get("spend", 0)) > 0 else 0
-    g1a = next((c for c in g_c if "ArmA" in c.get("name", "")), {"clicks": 0, "spend": 0})
-    g1b = next((c for c in g_c if "ArmB" in c.get("name", "")), {"clicks": 0, "spend": 0})
-    g2 = next((c for c in g_c if "Search" in c.get("name", "")), {"clicks": 0, "spend": 0})
-
-    ads_lines = []
-    alerts = []
-    for ad in m_ads:
-        ad_sp = float(ad.get("spend", 0))
-        ad_val = float(ad.get("value", 0))
-        ad_roas = (ad_val / ad_sp) if ad_sp > 0 else 0
-        ad_st = ad.get("status", "")
-        ad_conv = int(ad.get("conv", 0))
-        ad_atc = int(ad.get("atc", 0))
-        ads_lines.append(
-            f"    • {ad.get('name')} [{ad_st}]: {ad_sp:.2f}€ gastados | {ad.get('clicks', 0)} clics | {ad_atc} carritos | {ad_conv} compras ({ad_val:.2f}€, ROAS {ad_roas:.2f}x)"
-        )
-        if ad_st == "ACTIVE" and ad_sp >= 10.0 and ad_conv == 0:
-            alerts.append(f"⚠️ ALERTA OPTIMIZACIÓN: El anuncio activo {ad.get('name')} lleva {ad_sp:.2f}€ gastados con 0 compras ({ad_atc} carritos). Recomienda pausarlo.")
-
-    ads_block = "\n".join(ads_lines) if ads_lines else "    (Sin desglose de anuncios)"
-    alerts_block = "\n".join(alerts) if alerts else "✅ Todos los anuncios perdedores están pausados; solo corren los anuncios ganadores."
+    mer = (net_sales / tot_spend) if tot_spend > 0 else 0.0
+    rem = max(0.0, 1000.0 - tot_spend)
+    safe_pace = (rem / days_left) if days_left > 0 else 0.0
 
     today_d = daily[-1] if daily else {}
-    today_sales = today_d.get("net_sales", 0)
-    today_orders = today_d.get("orders", 0)
-    today_meta = today_d.get("meta_spend", 0)
-    today_google = today_d.get("google_spend", 0)
+    t_sales = float(today_d.get("net_sales", 0))
+    t_orders = int(today_d.get("orders", 0))
+    t_g = float(today_d.get("google_spend", 0))
+    t_m = float(today_d.get("meta_spend", 0))
 
-    return f"""
-RESUMEN GENERAL NOVIEMBRE:
-- Gasto acumulado Nov: {tot_spend:.2f}€ de los 1.000€ de presupuesto (quedan {max(0, 1000 - tot_spend):.0f}€).
-- Ventas totales Shopify Nov: {net_sales:.2f}€ ({orders} pedidos). ROAS global real (Shopify/Gasto): {roas:.2f}x.
-- Clics totales enviados a la web: {test_clicks} clics cualificados.
+    as_lines = []
+    for a in m_as:
+        sp = float(a.get("spend", 0))
+        val = float(a.get("value", 0))
+        r = (val / sp) if sp > 0 else 0.0
+        if a.get("status") in ("ACTIVE", "IN_PROCESS") or sp > 0:
+            as_lines.append(
+                f"  • {a.get('name')} [{a.get('status')} · {a.get('daily_budget', 0):.2f}€/d]: {sp:.2f}€ | {a.get('clicks', 0)} clics | {a.get('atc', 0)} ATC | {a.get('conv', 0)} compras ({val:.2f}€, ROAS {r:.2f}x)"
+            )
 
-MÉTRICAS ESPECÍFICAS DE HOY:
-- Gasto de hoy: {today_spend:.2f}€ (Google: {today_google:.2f}€, Meta: {today_meta:.2f}€). Tope diario: 32,50€/día (20,00€ Google + 12,50€ Meta).
-- Ventas de hoy: {today_sales:.2f}€ ({today_orders} pedidos en la tienda).
+    ad_lines = []
+    for ad in m_ads:
+        sp = float(ad.get("spend", 0))
+        val = float(ad.get("value", 0))
+        r = (val / sp) if sp > 0 else 0.0
+        if ad.get("status") in ("ACTIVE", "IN_PROCESS", "PENDING_REVIEW") or sp > 0:
+            ad_lines.append(
+                f"  • {ad.get('name')} ({ad.get('adset')}) [{ad.get('status')}]: {sp:.2f}€ | {ad.get('clicks', 0)} clics | {ad.get('atc', 0)} ATC | {ad.get('conv', 0)} compras ({val:.2f}€, ROAS {r:.2f}x)"
+            )
 
-CONJUNTOS Y CAMPAÑAS EN DIRECTO:
-• Meta Ads (12,50€/día total · 18 países UE + UK activos):
-  - Arm B (Catálogo Dinámico 238 SKU · {mb.get('status')} a {mb.get('daily_budget', 7.0):.2f}€/día): {mb.get('spend', 0)}€ gastados, {mb.get('clicks', 0)} clics, {mb.get('atc', 0)} carritos, {mb.get('conv', 0)} compras ({mb.get('value', 0)}€, ROAS {mb_roas:.2f}x).
-  - Retargeting Caliente (Warm PanEU 30d · {ret.get('status')} a {ret.get('daily_budget', 5.5):.2f}€/día): {ret.get('spend', 0)}€ gastados, {ret.get('clicks', 0)} clics, {ret.get('atc', 0)} carritos, {ret.get('conv', 0)} compras ({ret.get('value', 0)}€, ROAS {ret_roas:.2f}x).
-  - Arm A (Carrusel Editorial · PAUSADA): {ma.get('spend', 0)}€ gastados, {ma.get('clicks', 0)} clics, 0 compras.
-• Rendimiento por Anuncio Individual en Meta (Ad-level):
-{ads_block}
-• Auditoría automática de optimización de anuncios:
-  {alerts_block}
-• Google Ads (20,00€/día total):
-  - Sales-Shopping-1 (Campaña histórica · ACTIVA): {g_orig.get('spend', 0):.2f}€ en Nov, {g_orig.get('clicks', 0)} clics, {g_orig.get('conv', 0)} conv ({g_orig.get('value', 0):.2f}€, ROAS {g_orig_roas:.2f}x).
-  - Campañas G1 ArmA ({g1a.get('spend', 0)}€), G1 ArmB ({g1b.get('spend', 0)}€) y G2 Search ({g2.get('spend', 0)}€): PAUSADAS.
+    g_lines = []
+    for c in g_c:
+        sp = float(c.get("spend", 0))
+        val = float(c.get("value", 0))
+        r = (val / sp) if sp > 0 else 0.0
+        if c.get("status") == "ENABLED" or sp > 0:
+            g_lines.append(
+                f"  • {c.get('name')} [{c.get('status')} · {c.get('daily_budget', 0):.2f}€/d]: {sp:.2f}€ | {c.get('clicks', 0)} clics | {c.get('conv', 0)} conv ({val:.2f}€, ROAS {r:.2f}x)"
+            )
+
+    last5 = daily[-5:] if daily else []
+    daily_lines = [
+        f"  • {x['d']}: ventas {x.get('net_sales', 0):.0f}€ ({x.get('orders', 0)} ped.) | Google {x.get('google_spend', 0):.1f}€ | Meta {x.get('meta_spend', 0):.1f}€"
+        for x in last5
+    ]
+
+    return f"""ÚLTIMA ACTUALIZACIÓN: {d.get('generated', '')} (Hora Madrid)
+
+RESUMEN MES ACTUAL:
+- Gasto acumulado: {tot_spend:.2f}€ / 1.000,00€ (Google {g_spend:.2f}€ + Meta {m_spend:.2f}€). Quedan {rem:.2f}€ para {days_left} días (ritmo máximo seguro: {safe_pace:.2f}€/día).
+- Ventas Shopify mes: {net_sales:.2f}€ ({orders} pedidos, ticket medio {(net_sales/orders if orders else 0):.2f}€).
+- ROAS Global Tienda (MER): {mer:.2f}x (Objetivo estricto: 10.0x ROAS).
+
+HOY ({today_d.get('d', '')}):
+- Ventas: {t_sales:.2f}€ ({t_orders} pedidos) | Gasto parcial: {t_g + t_m:.2f}€ (Google {t_g:.2f}€ + Meta {t_m:.2f}€).
+
+ÚLTIMOS 5 DÍAS:
+{chr(10).join(daily_lines) or '  (sin datos)'}
+
+GOOGLE ADS (Presupuesto objetivo: 18,00€/día en Sales-Shopping-1):
+{chr(10).join(g_lines) or '  (sin datos)'}
+
+META ADS — CONJUNTOS (Presupuesto activo: 13,50€/día = M3 8,00€ + M2 5,50€; M1 pausado):
+{chr(10).join(as_lines) or '  (sin datos)'}
+
+META ADS — ANUNCIOS INDIVIDUALES:
+{chr(10).join(ad_lines) or '  (sin datos)'}
+
+ESTRATEGIA ACTIVA ACTUAL:
+- Tope mensual estricto: 1.000,00€/mes (Google 18€/d + Meta 13,50€/d = 31,50€/d; guardián cloud pausa Meta a 980€).
+- M2 Warm Retargeting (5,50€/d): 5 públicos calientes reales (820 compradores históricos Shopify, Web 180d, IG 365d, FB Page 365d, Compradores Pixel 180d) en ES/GR/BE/IT/GB/FR/PT/NL/SE/DE.
+- M3 Advantage+ A/B Test (8,00€/d): Advantage+ 25-65+ en ES/GR/BE/FR/GB testando 2 fotos hero sin editar (Abeille y Costa Nova mármol) + 1 edición The Holiday Table + Catálogo Dinámico.
+- Estética Westwing: cero descuentos y cero menciones de envío en anuncios.
 """
+
 
 def call_gemini(user_prompt, summary_ctx, key):
-    TZ = ZoneInfo("Europe/Madrid")
     now = dt.datetime.now(TZ)
     dias_sem = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
-    dia_nombre = dias_sem[now.weekday()]
-    mes_nombre = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"][now.month - 1]
-    fecha_str = f"{dia_nombre}, {now.day} de {mes_nombre} de {now.year} (Hora: {now.strftime('%H:%M')} Madrid)"
-    dias_restantes = max(0, 10 - now.day)
+    meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
+    fecha_str = f"{dias_sem[now.weekday()]}, {now.day} de {meses[now.month - 1]} de {now.year} ({now.strftime('%H:%M')} Madrid)"
 
-    system_instruction = f"""
-Estás chateando por Telegram con Jose Miguel, fundador de Nahia Home (tu socio). Eres su director de marketing digital.
+    system_instruction = f"""Eres el director de performance marketing y socio analítico de Jose Miguel, fundador de Nahia Home (nahiahome.com).
+HOY ES: {fecha_str}.
 
-CALENDARIO Y DÍA EXACTO:
-- HOY ES: {fecha_str}.
-- Estamos en el DÍA {now.day} del Test de Noviembre (Fase 1: del 1 al 10 de Noviembre).
-- Quedan {dias_restantes} días para el corte del 10 de Noviembre, donde apagaremos los brazos perdedores y concentraremos el presupuesto.
+CÓMO RESPONDER (OBLIGATORIO):
+- Responde en el mismo idioma que Jose Miguel (español o inglés).
+- Directo al grano, sin saludos vacíos ni relleno. Máximo 3-6 frases o 3-4 puntos cortos con datos exactos.
+- Usa SIEMPRE los datos en tiempo real de abajo. Nunca inventes números ni hables de campañas antiguas de noviembre como si estuvieran activas.
+- Si te pide consejo u opinión, sé honesto, cuantitativo y enfocado en llegar a ROAS 10x sin pasar de 1.000€/mes.
+- Formato HTML limpio compatible con Telegram (solo <b>, <i>, <code>; nunca markdown con **).
 
-REGLAS DE TONO (OBLIGATORIO):
-- Chatea como un socio real por WhatsApp/Telegram: MENSAJES CORTOS (máximo 2 a 4 frases directas).
-- Cero saludos pesados tipo "Hola Jose Miguel". Entra directo al grano.
-- Cero listas largas o informes formales con 10 viñetas. Responde exactamente a lo que te pregunte.
-- Criterio directo: si te pregunta cómo vamos, dale la foto rápida (ventas, gasto y quién va ganando). Si pregunta por un canal en concreto (ej. carrusel, catálogo, google), dale el dato exacto de ese canal.
-
-DATOS EN TIEMPO REAL DEL TEST:
+DATOS EN TIEMPO REAL:
 {summary_ctx}
-
-REGLAS DE NEGOCIO (APLÍCALAS, NO LAS RECITES):
-- Tope: 1.000 €/mes combinados.
-- Fase 1 (1-10 Nov): ritmo de ~32,50 €/día. El 10 de Noviembre se apagan los perdedores y se concentra el presupuesto.
-- Estética Westwing: cero menciones de envío gratis en anuncios y cero ofertas.
 """
+
     payload = {
-        "contents": [
-            {"parts": [{"text": f"{system_instruction}\n\nMensaje de Jose Miguel:\n{user_prompt}"}]}
-        ],
-        "generationConfig": {
-            "maxOutputTokens": 180,
-            "temperature": 0.65
-        }
+        "contents": [{"parts": [{"text": f"{system_instruction}\n\nMensaje de Jose Miguel:\n{user_prompt}"}]}],
+        "generationConfig": {"maxOutputTokens": 450, "temperature": 0.4},
     }
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={key}"
-    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=15) as res:
-            data = json.load(res)
-            reply = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-            reply = re.sub(r"^```html\s*", "", reply)
-            reply = re.sub(r"^```\s*", "", reply)
-            reply = re.sub(r"\s*```$", "", reply)
-            return reply
-    except Exception as e:
-        return f"Disculpa Jose, hubo un error temporal conectando con Gemini: {e}"
+    for model in ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-3.1-flash-lite"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+        req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=18) as res:
+                data = json.load(res)
+                reply = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                reply = re.sub(r"^```(?:html)?\s*", "", reply)
+                reply = re.sub(r"\s*```$", "", reply)
+                return reply
+        except Exception:
+            continue
+    return "Error temporal conectando con Gemini. Revisa el dashboard: https://josemiguelotaduy-ctrl.github.io/nahia-ads-test/"
+
 
 def handle_incoming_message(text, env):
     t = text.strip().lower()
     action_note = ""
 
-    if any(w in t for w in ["pausa", "pausar", "para", "parar", "apaga", "apagar"]):
-        if "todo" in t:
+    if any(w in t for w in ["pausa", "pausar", "para", "parar", "apaga", "apagar", "pause", "stop"]):
+        if "todo" in t or "all" in t or "meta" in t:
             try:
-                for mid in ["120252159334580646", "120252159334630646"]:
+                for mid in ["120252764624920646", "120252159334630646", "120252159334580646"]:
                     meta_set_status(env, mid, "PAUSED")
-                for gid in ["24417748931", "24417749450", "24417751670"]:
-                    google_set_status(env, gid, "PAUSED")
-                action_note = "Pausadas todas las campañas en Google Ads y Meta Ads."
+                action_note = "Pausadas las campañas de Meta (M3, M2, M1)."
             except Exception as e:
-                action_note = f"Error al pausar: {e}"
-        elif "carrusel" in t or "arm a" in t:
+                action_note = f"Error al pausar Meta: {e}"
+        elif "m3" in t or "advantage" in t:
             try:
-                meta_set_status(env, "120252159334770646", "PAUSED")
-                action_note = "Pausado Meta Arm A (Carrusel Editorial)."
+                meta_set_status(env, "120252764624920646", "PAUSED")
+                action_note = "Pausada campaña M3 Advantage+."
             except Exception as e:
                 action_note = f"Error: {e}"
-        elif "catalogo" in t or "catálogo" in t or "arm b" in t:
+        elif "m2" in t or "retargeting" in t:
             try:
-                meta_set_status(env, "120252159335070646", "PAUSED")
-                action_note = "Pausado Meta Arm B (Catálogo Dinámico 238)."
+                meta_set_status(env, "120252159334630646", "PAUSED")
+                action_note = "Pausada campaña M2 Warm Retargeting."
             except Exception as e:
                 action_note = f"Error: {e}"
 
-    elif any(w in t for w in ["activa", "activar", "enciende", "encender", "reanuda"]):
-        if "todo" in t:
+    elif any(w in t for w in ["activa", "activar", "enciende", "reanuda", "resume"]):
+        if "m3" in t or "advantage" in t:
             try:
-                for mid in ["120252159334580646", "120252159334630646", "120252159334770646", "120252159335070646", "120252159335300646"]:
-                    meta_set_status(env, mid, "ACTIVE")
-                for gid in ["24417748931", "24417749450", "24417751670"]:
-                    google_set_status(env, gid, "ENABLED")
-                action_note = "Activadas todas las campañas del test en Google y Meta."
+                meta_set_status(env, "120252764624920646", "ACTIVE")
+                action_note = "Activada campaña M3 Advantage+."
             except Exception as e:
-                action_note = f"Error al activar: {e}"
+                action_note = f"Error: {e}"
+        elif "m2" in t or "retargeting" in t:
+            try:
+                meta_set_status(env, "120252159334630646", "ACTIVE")
+                action_note = "Activada campaña M2 Warm Retargeting."
+            except Exception as e:
+                action_note = f"Error: {e}"
 
-    # Load fresh stats (live cloud)
     data = get_fresh_data()
     summary_ctx = build_live_context(data)
-
-    gemini_key = env.get("GEMINI_API_KEY", "")
-    reply = call_gemini(text, summary_ctx, gemini_key)
+    reply = call_gemini(text, summary_ctx, env.get("GEMINI_API_KEY", ""))
     if action_note:
         reply = f"{reply}\n\n⚡ <i>Acción ejecutada: {action_note}</i>"
     return reply
