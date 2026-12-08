@@ -187,7 +187,19 @@ def handle_incoming_message(text, env):
     t = text.strip().lower()
     action_note = ""
 
-    if any(w in t for w in ["pausa", "pausar", "para", "parar", "apaga", "apagar", "pause", "stop"]):
+    if any(w in t for w in ["actualiza", "actualizar", "refresh", "refresca", "refrescar"]):
+        try:
+            try:
+                from api.cron_refresh import decrypt_github_token, dispatch_workflows
+            except ImportError:
+                from .cron_refresh import decrypt_github_token, dispatch_workflows
+            gh_tok = decrypt_github_token(env)
+            d_res = dispatch_workflows(gh_tok)
+            action_note = f"Lanzada actualización en la nube de P&L y Ads Lab ({d_res}). Tarda ~60s en publicarse."
+        except Exception as e:
+            action_note = f"Error al lanzar actualización: {e}"
+
+    elif any(w in t for w in ["pausa", "pausar", "para", "parar", "apaga", "apagar", "pause", "stop"]):
         if "todo" in t or "all" in t or "meta" in t:
             try:
                 for mid in ["120252764624920646", "120252159334630646", "120252159334580646"]:
