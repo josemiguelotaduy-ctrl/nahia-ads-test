@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-09 09:55",
+  "generated": "2026-12-09 10:26",
   "summary": {
-    "total_spend": 278.73,
+    "total_spend": 279.09,
     "google_spend": 161.21,
-    "meta_spend": 117.52,
-    "today_spend": 4.02,
+    "meta_spend": 117.88,
+    "today_spend": 4.38,
     "daily_rate": 31.5,
     "net_sales": 1959.57,
     "orders": 23,
-    "test_clicks": 1024,
-    "meta_test_clicks": 760,
+    "test_clicks": 1027,
+    "meta_test_clicks": 763,
     "meta_test_atc": 40,
     "google_test_clicks": 264
   },
@@ -73,7 +73,7 @@
     {
       "d": "2026-12-09",
       "google_spend": 0.4,
-      "meta_spend": 3.62,
+      "meta_spend": 3.98,
       "net_sales": 0.0,
       "orders": 0
     }
@@ -100,9 +100,9 @@
       "campaign": "M3_Dec2026_AdvantagePlus_ABTest",
       "status": "ACTIVE",
       "daily_budget": 8.0,
-      "spend": 15.67,
-      "impr": 2435,
-      "clicks": 102,
+      "spend": 15.87,
+      "impr": 2490,
+      "clicks": 104,
       "atc": 0,
       "conv": 0,
       "value": 0.0
@@ -113,9 +113,9 @@
       "campaign": "M2_Nov2026_Retargeting_Warm_PanEU",
       "status": "ACTIVE",
       "daily_budget": 5.5,
-      "spend": 49.06,
-      "impr": 7423,
-      "clicks": 306,
+      "spend": 49.22,
+      "impr": 7437,
+      "clicks": 307,
       "atc": 21,
       "conv": 1,
       "value": 73.9
@@ -165,9 +165,9 @@
       "name": "Ad_R1_WarmDPA_Copy1_EffortlessElegance",
       "adset": "Warm_PanEU_30d_Retargeting",
       "status": "ACTIVE",
-      "spend": 49.06,
-      "impr": 7423,
-      "clicks": 306,
+      "spend": 49.22,
+      "impr": 7437,
+      "clicks": 307,
       "atc": 21,
       "conv": 1,
       "value": 73.9
@@ -177,9 +177,9 @@
       "name": "Ad_M3_B_HolidayCatalog_Dynamic",
       "adset": "M3_AdvPlus_Broad25Plus_HolidayAB",
       "status": "ACTIVE",
-      "spend": 14.65,
-      "impr": 2359,
-      "clicks": 100,
+      "spend": 14.85,
+      "impr": 2414,
+      "clicks": 102,
       "atc": 0,
       "conv": 0,
       "value": 0.0
