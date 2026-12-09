@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-09 05:39",
+  "generated": "2026-12-09 09:55",
   "summary": {
-    "total_spend": 258.42,
-    "google_spend": 143.74,
-    "meta_spend": 114.68,
-    "today_spend": 0.8,
+    "total_spend": 278.73,
+    "google_spend": 161.21,
+    "meta_spend": 117.52,
+    "today_spend": 4.02,
     "daily_rate": 31.5,
     "net_sales": 1959.57,
     "orders": 23,
-    "test_clicks": 975,
-    "meta_test_clicks": 746,
+    "test_clicks": 1024,
+    "meta_test_clicks": 760,
     "meta_test_atc": 40,
-    "google_test_clicks": 229
+    "google_test_clicks": 264
   },
   "daily": [
     {
@@ -65,15 +65,15 @@
     },
     {
       "d": "2026-12-08",
-      "google_spend": 2.17,
-      "meta_spend": 15.09,
+      "google_spend": 19.24,
+      "meta_spend": 15.11,
       "net_sales": 0.0,
       "orders": 0
     },
     {
       "d": "2026-12-09",
-      "google_spend": 0.0,
-      "meta_spend": 0.8,
+      "google_spend": 0.4,
+      "meta_spend": 3.62,
       "net_sales": 0.0,
       "orders": 0
     }
@@ -84,9 +84,9 @@
       "name": "Sales-Shopping-1",
       "status": "ENABLED",
       "daily_budget": 18.0,
-      "spend": 143.73999999999998,
-      "impr": 18041,
-      "clicks": 229,
+      "spend": 161.21,
+      "impr": 21147,
+      "clicks": 264,
       "conv": 11.97,
       "value": 957.2499999999999
     }
@@ -100,9 +100,9 @@
       "campaign": "M3_Dec2026_AdvantagePlus_ABTest",
       "status": "ACTIVE",
       "daily_budget": 8.0,
-      "spend": 13.15,
-      "impr": 1968,
-      "clicks": 89,
+      "spend": 15.67,
+      "impr": 2435,
+      "clicks": 102,
       "atc": 0,
       "conv": 0,
       "value": 0.0
@@ -113,9 +113,9 @@
       "campaign": "M2_Nov2026_Retargeting_Warm_PanEU",
       "status": "ACTIVE",
       "daily_budget": 5.5,
-      "spend": 48.74,
-      "impr": 7377,
-      "clicks": 305,
+      "spend": 49.06,
+      "impr": 7423,
+      "clicks": 306,
       "atc": 21,
       "conv": 1,
       "value": 73.9
@@ -165,9 +165,9 @@
       "name": "Ad_R1_WarmDPA_Copy1_EffortlessElegance",
       "adset": "Warm_PanEU_30d_Retargeting",
       "status": "ACTIVE",
-      "spend": 48.74,
-      "impr": 7377,
-      "clicks": 305,
+      "spend": 49.06,
+      "impr": 7423,
+      "clicks": 306,
       "atc": 21,
       "conv": 1,
       "value": 73.9
@@ -177,9 +177,9 @@
       "name": "Ad_M3_B_HolidayCatalog_Dynamic",
       "adset": "M3_AdvPlus_Broad25Plus_HolidayAB",
       "status": "ACTIVE",
-      "spend": 12.13,
-      "impr": 1892,
-      "clicks": 87,
+      "spend": 14.65,
+      "impr": 2359,
+      "clicks": 100,
       "atc": 0,
       "conv": 0,
       "value": 0.0
