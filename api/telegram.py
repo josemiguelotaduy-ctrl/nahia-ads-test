@@ -127,19 +127,19 @@ HOY ({today_d.get('d', '')}):
 ÚLTIMOS 5 DÍAS:
 {chr(10).join(daily_lines) or '  (sin datos)'}
 
-GOOGLE ADS (Presupuesto objetivo: 18,00€/día en Sales-Shopping-1):
+GOOGLE ADS (Presupuesto objetivo: 30,00€/día en Sales-Shopping-1):
 {chr(10).join(g_lines) or '  (sin datos)'}
 
-META ADS — CONJUNTOS (Presupuesto activo: 13,50€/día = M3 8,00€ + M2 5,50€; M1 pausado):
+META ADS — CONJUNTOS (Meta PAUSADA al 100% — 0,00€/día; gasto bloqueado en Dic: ~148,20€):
 {chr(10).join(as_lines) or '  (sin datos)'}
 
 META ADS — ANUNCIOS INDIVIDUALES:
 {chr(10).join(ad_lines) or '  (sin datos)'}
 
 ESTRATEGIA ACTIVA ACTUAL:
-- Tope mensual estricto: 1.000,00€/mes (Google 18€/d + Meta 13,50€/d = 31,50€/d; guardián cloud pausa Meta a 980€).
-- M2 Warm Retargeting (5,50€/d): 5 públicos calientes reales (820 compradores históricos Shopify, Web 180d, IG 365d, FB Page 365d, Compradores Pixel 180d) en ES/GR/BE/IT/GB/FR/PT/NL/SE/DE.
-- M3 Advantage+ A/B Test (8,00€/d): Advantage+ 25-65+ en ES/GR/BE/FR/GB testando 2 fotos hero sin editar (Abeille y Costa Nova mármol) + 1 edición The Holiday Table + Catálogo Dinámico.
+- Tope mensual estricto: 1.000,00€/mes.
+- Todas las campañas de Meta (M1, M2, M3) están PAUSADAS (0,00€/día) tras dañar el ROAS en diciembre.
+- Todo el presupuesto restante de diciembre corre solo en Google Ads (Sales-Shopping-1) a ~30,00€/día (o curva navideña 28€ → 35€ del 13–18 Dic → 26€ del 19–31 Dic) buscando 10x ROAS.
 - Estética Westwing: cero descuentos y cero menciones de envío en anuncios.
 """
 
