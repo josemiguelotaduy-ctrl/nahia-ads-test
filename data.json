@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-12 02:07",
+  "generated": "2026-12-12 10:34",
   "summary": {
-    "total_spend": 355.84,
-    "google_spend": 207.52,
-    "meta_spend": 148.32,
-    "today_spend": 0.0,
+    "total_spend": 373.5,
+    "google_spend": 225.13,
+    "meta_spend": 148.37,
+    "today_spend": 1.37,
     "daily_rate": 30.0,
     "net_sales": 2273.37,
     "orders": 26,
-    "test_clicks": 1282,
+    "test_clicks": 1335,
     "meta_test_clicks": 933,
     "meta_test_atc": 42,
-    "google_test_clicks": 349
+    "google_test_clicks": 402
   },
   "daily": [
     {
@@ -86,14 +86,14 @@
     },
     {
       "d": "2026-12-11",
-      "google_spend": 5.62,
-      "meta_spend": 7.95,
+      "google_spend": 21.86,
+      "meta_spend": 8.0,
       "net_sales": 224.9,
       "orders": 2
     },
     {
       "d": "2026-12-12",
-      "google_spend": 0.0,
+      "google_spend": 1.37,
       "meta_spend": 0.0,
       "net_sales": 0.0,
       "orders": 0
@@ -105,11 +105,11 @@
       "name": "Sales-Shopping-1",
       "status": "ENABLED",
       "daily_budget": 30.0,
-      "spend": 207.51999999999998,
-      "impr": 26894,
-      "clicks": 349,
-      "conv": 12.97,
-      "value": 1036.25
+      "spend": 225.13,
+      "impr": 30346,
+      "clicks": 402,
+      "conv": 13.97,
+      "value": 1112.25
     }
   ],
   "google_adgroups": [],
@@ -134,8 +134,8 @@
       "campaign": "M2_Nov2026_Retargeting_Warm_PanEU",
       "status": "PAUSED",
       "daily_budget": 6.0,
-      "spend": 61.6,
-      "impr": 9039,
+      "spend": 61.65,
+      "impr": 9041,
       "clicks": 371,
       "atc": 21,
       "conv": 1,
@@ -186,8 +186,8 @@
       "name": "Ad_R1_WarmDPA_Copy1_EffortlessElegance",
       "adset": "Warm_PanEU_30d_Retargeting",
       "status": "ADSET_PAUSED",
-      "spend": 61.6,
-      "impr": 9039,
+      "spend": 61.65,
+      "impr": 9041,
       "clicks": 371,
       "atc": 21,
       "conv": 1,
