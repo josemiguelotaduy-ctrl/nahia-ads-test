@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13 09:27",
+  "generated": "2026-12-13 10:34",
   "summary": {
     "total_spend": 400.37,
     "google_spend": 252.0,
@@ -10,7 +10,7 @@
     "orders": 27,
     "test_clicks": 1435,
     "meta_test_clicks": 933,
-    "meta_test_atc": 43,
+    "meta_test_atc": 44,
     "google_test_clicks": 502
   },
   "daily": [
@@ -157,7 +157,7 @@
       "spend": 65.86,
       "impr": 10380,
       "clicks": 425,
-      "atc": 19,
+      "atc": 20,
       "conv": 1,
       "value": 153.0
     },
@@ -184,7 +184,7 @@
       "spend": 65.76,
       "impr": 10374,
       "clicks": 425,
-      "atc": 19,
+      "atc": 20,
       "conv": 1,
       "value": 153.0
     },
