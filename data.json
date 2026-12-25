@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-24 22:49",
+  "generated": "2026-12-25 01:01",
   "summary": {
     "total_spend": 743.78,
     "google_spend": 595.41,
     "meta_spend": 148.37,
-    "today_spend": 0.67,
+    "today_spend": 0.0,
     "daily_rate": 30.0,
     "net_sales": 5141.4,
     "orders": 55,
@@ -178,6 +178,13 @@
     {
       "d": "2026-12-24",
       "google_spend": 0.67,
+      "meta_spend": 0.0,
+      "net_sales": 0.0,
+      "orders": 0
+    },
+    {
+      "d": "2026-12-25",
+      "google_spend": 0.0,
       "meta_spend": 0.0,
       "net_sales": 0.0,
       "orders": 0
