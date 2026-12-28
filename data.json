@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-28 05:37",
+  "generated": "2026-12-28 10:34",
   "summary": {
-    "total_spend": 819.37,
-    "google_spend": 671.0,
+    "total_spend": 865.76,
+    "google_spend": 717.39,
     "meta_spend": 148.37,
-    "today_spend": 0.0,
+    "today_spend": 4.42,
     "daily_rate": 30.0,
-    "net_sales": 5222.6,
-    "orders": 58,
-    "test_clicks": 2519,
+    "net_sales": 5377.4,
+    "orders": 60,
+    "test_clicks": 2693,
     "meta_test_clicks": 933,
     "meta_test_atc": 44,
-    "google_test_clicks": 1586
+    "google_test_clicks": 1760
   },
   "daily": [
     {
@@ -198,17 +198,17 @@
     },
     {
       "d": "2026-12-27",
-      "google_spend": 5.69,
+      "google_spend": 47.66,
       "meta_spend": 0.0,
       "net_sales": 23.4,
       "orders": 1
     },
     {
       "d": "2026-12-28",
-      "google_spend": 0.0,
+      "google_spend": 4.42,
       "meta_spend": 0.0,
-      "net_sales": 32.9,
-      "orders": 1
+      "net_sales": 187.7,
+      "orders": 3
     }
   ],
   "google_campaigns": [
@@ -217,11 +217,11 @@
       "name": "Sales-Shopping-1",
       "status": "ENABLED",
       "daily_budget": 30.0,
-      "spend": 671.0000000000001,
-      "impr": 122522,
-      "clicks": 1586,
-      "conv": 34.97,
-      "value": 2720.2999999999997
+      "spend": 717.39,
+      "impr": 133834,
+      "clicks": 1760,
+      "conv": 37.97,
+      "value": 2826.7999999999997
     }
   ],
   "google_adgroups": [],
