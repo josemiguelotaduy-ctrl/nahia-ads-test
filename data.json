@@ -1,28 +1,40 @@
 {
-  "generated": "2027-01-01 03:23",
+  "generated": "2027-01-01 09:45",
   "summary": {
-    "total_spend": 0.0,
-    "google_spend": 0.0,
+    "total_spend": 0.68,
+    "google_spend": 0.68,
     "meta_spend": 0.0,
-    "today_spend": 0.0,
+    "today_spend": 0.68,
     "daily_rate": 30.0,
     "net_sales": 0.0,
     "orders": 0,
-    "test_clicks": 0,
+    "test_clicks": 4,
     "meta_test_clicks": 0,
     "meta_test_atc": 0,
-    "google_test_clicks": 0
+    "google_test_clicks": 4
   },
   "daily": [
     {
       "d": "2027-01-01",
-      "google_spend": 0.0,
+      "google_spend": 0.68,
       "meta_spend": 0.0,
       "net_sales": 0.0,
       "orders": 0
     }
   ],
-  "google_campaigns": [],
+  "google_campaigns": [
+    {
+      "id": "sheet_Sales-Shopping-1",
+      "name": "Sales-Shopping-1",
+      "status": "ENABLED",
+      "daily_budget": 30.0,
+      "spend": 0.68,
+      "impr": 331,
+      "clicks": 4,
+      "conv": 0.0,
+      "value": 0.0
+    }
+  ],
   "google_adgroups": [],
   "google_ads": [],
   "meta_adsets": [
