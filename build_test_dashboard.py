@@ -17,8 +17,10 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ENV_PATH = os.path.join(ROOT, "..", ".env")
 TZ = ZoneInfo("Europe/Madrid")
-HARD_CAP_EUR = 1000.00
-SAFETY_TRIGGER_EUR = 980.00
+HARD_CAP_EUR = 1500.00
+META_HARD_CAP_EUR = 200.00
+META_SAFETY_TRIGGER_EUR = 194.00
+COMBINED_SAFETY_TRIGGER_EUR = 1480.00
 
 
 def load_env():
@@ -113,7 +115,7 @@ def main():
         }
         for a in as_data:
             cname = (a.get("campaign") or {}).get("name", "")
-            if "Nov2026" in cname or "Dec2026" in cname:
+            if any(tag in cname for tag in ("Nov2026", "Dec2026", "Jan2027")):
                 ins = ins_as_map.get(a["id"], {})
                 act_m = {x["action_type"]: float(x["value"]) for x in ins.get("actions", [])}
                 av_m = {x["action_type"]: float(x["value"]) for x in ins.get("action_values", [])}
@@ -149,7 +151,7 @@ def main():
         }
         for ad in ads_data:
             cname = (ad.get("campaign") or {}).get("name", "")
-            if "Nov2026" in cname or "Dec2026" in cname:
+            if any(tag in cname for tag in ("Nov2026", "Dec2026", "Jan2027")):
                 ins = ins_ad_map.get(ad["id"], {})
                 act_m = {x["action_type"]: float(x["value"]) for x in ins.get("actions", [])}
                 av_m = {x["action_type"]: float(x["value"]) for x in ins.get("action_values", [])}
@@ -201,7 +203,7 @@ def main():
                             "id": "sheet_" + c_name,
                             "name": c_name,
                             "status": "ENABLED" if is_active_shop else "PAUSED",
-                            "daily_budget": 30.0 if is_active_shop else 0.0,
+                            "daily_budget": 42.0 if is_active_shop else 0.0,
                             "spend": round(cost, 2),
                             "impr": impr,
                             "clicks": clicks,
@@ -345,8 +347,9 @@ def main():
     today_row = daily[today_str]
     today_spend = round(today_row["google_spend"] + today_row["meta_spend"], 2)
 
-    # 24/7 Hourly Cloud €1,000.00 Circuit Breaker (runs every hour via GitHub Actions)
-    if tot_spend >= SAFETY_TRIGGER_EUR:
+    # 24/7 Hourly Cloud Circuit Breaker (runs every hour via GitHub Actions)
+    # Caps Meta strictly at €200/mo (€194 trigger) and combined at €1,500/mo (€1,480 trigger)
+    if m_spend >= META_SAFETY_TRIGGER_EUR or tot_spend >= COMBINED_SAFETY_TRIGGER_EUR:
         try:
             act = env["META_AD_ACCOUNT_ID"]
             mtok = env["META_ACCESS_TOKEN"]
@@ -360,7 +363,7 @@ def main():
                         f"https://graph.facebook.com/v21.0/{c['id']}",
                         data=urllib.parse.urlencode({"access_token": mtok, "status": "PAUSED"}).encode(),
                     )
-                    print(f"[CLOUD BUDGET GUARD] Paused Meta Campaign {c['name']} at MTD €{tot_spend:.2f}")
+                    print(f"[CLOUD BUDGET GUARD] Paused Meta Campaign {c['name']} at Meta €{m_spend:.2f} / Total €{tot_spend:.2f}")
         except Exception as e:
             print("Cloud budget guard warning:", e)
 
@@ -375,7 +378,7 @@ def main():
             "google_spend": g_spend,
             "meta_spend": m_spend,
             "today_spend": today_spend,
-            "daily_rate": 30.00,
+            "daily_rate": 48.50,
             "net_sales": round(sum(x["net_sales"] for x in daily_list), 2),
             "orders": sum(x["orders"] for x in daily_list),
             "test_clicks": m_test_clicks + g_test_clicks,
@@ -398,7 +401,7 @@ def main():
     with open(os.path.join(ROOT, "index.html"), "w") as f:
         f.write(html)
 
-    print(f"OK -> ads_test_dashboard/index.html built (Nov Spend: €{tot_spend:.2f}, Meta Test Clicks: {m_test_clicks})")
+    print(f"OK -> ads_test_dashboard/index.html built (MTD Spend: €{tot_spend:.2f}, Meta: €{m_spend:.2f}, Meta Clicks: {m_test_clicks})")
 
     # Push to separate GitHub repo nahia-ads-test
     if os.path.exists(os.path.join(ROOT, ".git")):

@@ -125,7 +125,7 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>Nahia Home · Ads Performance &amp; ROAS Lab (Diciembre 2026)</h1>
+      <h1>Nahia Home · Ads Performance &amp; ROAS Lab (Enero 2027)</h1>
       <div class="sub" id="gen"></div>
     </div>
   </header>
@@ -133,11 +133,11 @@
   <div class="kpis" id="kpis"></div>
 
   <div class="card full">
-    <h3>Control de Presupuesto Mensual Combinado (Techo Estricto: 1.000,00 € · Guardián Horario 24/7)</h3>
+    <h3>Control de Presupuesto Mensual Combinado (Techo Estricto: 1.500,00 € · Guardián Horario 24/7)</h3>
     <div id="budgetBar" style="margin-top:10px"></div>
     <div class="note">
-      <b>Configuración Diciembre (31 días · Objetivo 10x ROAS):</b> 32,00 €/día combinados (18,00 €/día Google + 14,00 €/día Meta = 992 € proyectados).<br>
-      <b>Meta Upgrade Activo:</b> Retargeting 6,00 €/día (<code>ES, GR, BE, IT, GB</code>) + Prospecting 8,00 €/día (<code>GR, BE, ES</code>) con <i>Holiday Gift Edit</i> (Maileg, TASCHEN, Casa López, Printworks, Royal Albert).
+      <b>Configuración Enero 2027 (Google 1.300 € + Meta 200 €):</b> 48,50 €/día combinados (42,00 €/día Google + 6,50 €/día Meta).<br>
+      <b>Meta Plan Enero (máx. 200 € · corta automático en 194 €):</b> <code>M2</code> Warm Closer 4,00 €/día (875 compradores + Web 180d + IG/FB 365d) + <code>M4</code> IG Quality Followers 2,50 €/día (LAL 1% + 3 fotos hero).
     </div>
   </div>
 
@@ -182,14 +182,14 @@ const badge = s => `<span class="badge ${(s==="ACTIVE"||s==="ENABLED")?"on":"off
 function render(){
   document.getElementById("gen").textContent = "Actualizado " + DATA.generated + " (Hora Madrid) · Seguimiento en tiempo real del mes en curso";
   const S = DATA.summary;
-  const cap = 1000;
+  const cap = 1500;
   const pct = Math.min(100, (S.total_spend / cap * 100));
   const rem = Math.max(0, cap - S.total_spend);
 
   const cards = [
-    ["Gasto Acumulado Mes", eur(S.total_spend), `Google: ${eur(S.google_spend)} · Meta: ${eur(S.meta_spend)}`],
-    ["Presupuesto Restante (s/ 1.000 €)", eur(rem), `${pct.toFixed(1)}% consumido · Guardián 24/7 activo`],
-    ["Ritmo Diario Configurado", eur(S.daily_rate) + "/día", "Google: 30,00 €/día · Meta: PAUSADA (0,00 €)"],
+    ["Gasto Acumulado Mes", eur(S.total_spend), `Google: ${eur(S.google_spend)} · Meta: ${eur(S.meta_spend)} / 200 €`],
+    ["Presupuesto Restante (s/ 1.500 €)", eur(rem), `${pct.toFixed(1)}% consumido · Guardián 24/7 activo`],
+    ["Ritmo Diario Configurado", eur(S.daily_rate) + "/día", "Google: 42,00 €/día · Meta: 6,50 €/día (4,00 € Ventas + 2,50 € IG)"],
     ["Ventas Shopify Mes", eur(S.net_sales), `${S.orders} pedidos · ROAS Global: ${S.total_spend?(S.net_sales/S.total_spend).toFixed(2)+"x":"–"}`, S.net_sales>=S.total_spend*2.5?"pos":""],
     ["Tráfico Campañas", `${S.test_clicks} clics`, `Meta: ${S.meta_test_clicks} clics (${S.meta_test_atc} ATC) · Google: ${S.google_test_clicks} clics`]
   ];
@@ -201,8 +201,8 @@ function render(){
     </div>
     <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px;color:#8a8178">
       <span>Gastado Mes: <b>${eur(S.total_spend)}</b> (Hoy: <b>${eur(S.today_spend)}</b>)</span>
-      <span>Corte Fase 2: <b>10 Nov (~325 €)</b></span>
-      <span>Techo Mensual: <b>1.000,00 €</b></span>
+      <span>Corte Meta: <b>Máx. 200,00 €</b> (alerta 194 €)</span>
+      <span>Techo Mensual: <b>1.500,00 €</b></span>
     </div>`;
 
   // Google Campaigns

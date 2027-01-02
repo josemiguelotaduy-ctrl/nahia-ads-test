@@ -69,8 +69,9 @@ def build_live_context(d):
     net_sales = float(s.get("net_sales", 0))
     orders = int(s.get("orders", 0))
     mer = (net_sales / tot_spend) if tot_spend > 0 else 0.0
-    rem = max(0.0, 1000.0 - tot_spend)
-    safe_pace = (rem / days_left) if days_left > 0 else 0.0
+    rem = max(0.0, 1500.0 - tot_spend)
+    meta_rem = max(0.0, 200.0 - m_spend)
+    safe_pace = (meta_rem / days_left) if days_left > 0 else 0.0
 
     today_d = daily[-1] if daily else {}
     t_sales = float(today_d.get("net_sales", 0))
@@ -83,10 +84,9 @@ def build_live_context(d):
         sp = float(a.get("spend", 0))
         val = float(a.get("value", 0))
         r = (val / sp) if sp > 0 else 0.0
+        short_lbl = f"  • {a.get('name')} [{a.get('status')} · {a.get('daily_budget', 0):.2f}€/d]: {sp:.2f}€ | {a.get('clicks', 0)} clics | {a.get('atc', 0)} ATC | {a.get('conv', 0)} compras ({val:.2f}€, ROAS {r:.2f}x)"
         if a.get("status") in ("ACTIVE", "IN_PROCESS") or sp > 0:
-            as_lines.append(
-                f"  • {a.get('name')} [{a.get('status')} · {a.get('daily_budget', 0):.2f}€/d]: {sp:.2f}€ | {a.get('clicks', 0)} clics | {a.get('atc', 0)} ATC | {a.get('conv', 0)} compras ({val:.2f}€, ROAS {r:.2f}x)"
-            )
+            as_lines.append(short_lbl)
 
     ad_lines = []
     for ad in m_ads:
@@ -117,7 +117,7 @@ def build_live_context(d):
     return f"""ÚLTIMA ACTUALIZACIÓN: {d.get('generated', '')} (Hora Madrid)
 
 RESUMEN MES ACTUAL:
-- Gasto acumulado: {tot_spend:.2f}€ / 1.000,00€ (Google {g_spend:.2f}€ + Meta {m_spend:.2f}€). Quedan {rem:.2f}€ para {days_left} días (ritmo máximo seguro: {safe_pace:.2f}€/día).
+- Gasto acumulado: {tot_spend:.2f}€ / 1.500,00€ (Google {g_spend:.2f}€ / 1.300€ + Meta {m_spend:.2f}€ / 200€). Quedan {meta_rem:.2f}€ en Meta para {days_left} días (ritmo máximo seguro Meta: {safe_pace:.2f}€/día).
 - Ventas Shopify mes: {net_sales:.2f}€ ({orders} pedidos, ticket medio {(net_sales/orders if orders else 0):.2f}€).
 - ROAS Global Tienda (MER): {mer:.2f}x (Objetivo estricto: 10.0x ROAS).
 
@@ -127,19 +127,19 @@ HOY ({today_d.get('d', '')}):
 ÚLTIMOS 5 DÍAS:
 {chr(10).join(daily_lines) or '  (sin datos)'}
 
-GOOGLE ADS (Presupuesto objetivo: 30,00€/día en Sales-Shopping-1):
+GOOGLE ADS (Presupuesto usuario: 1.300€/mes ≈ 42€/día en Sales-Shopping-1):
 {chr(10).join(g_lines) or '  (sin datos)'}
 
-META ADS — CONJUNTOS (Meta PAUSADA al 100% — 0,00€/día; gasto bloqueado en Dic: ~148,20€):
+META ADS — CONJUNTOS (Presupuesto activo: 6,50€/día = M2 4,00€ + M4 2,50€; máx. 200€/mes):
 {chr(10).join(as_lines) or '  (sin datos)'}
 
 META ADS — ANUNCIOS INDIVIDUALES:
 {chr(10).join(ad_lines) or '  (sin datos)'}
 
-ESTRATEGIA ACTIVA ACTUAL:
-- Tope mensual estricto: 1.000,00€/mes.
-- Todas las campañas de Meta (M1, M2, M3) están PAUSADAS (0,00€/día) tras dañar el ROAS en diciembre.
-- Todo el presupuesto restante de diciembre corre solo en Google Ads (Sales-Shopping-1) a ~30,00€/día (o curva navideña 28€ → 35€ del 13–18 Dic → 26€ del 19–31 Dic) buscando 10x ROAS.
+ESTRATEGIA ACTIVA ACTUAL (ENERO 2027):
+- Techo mensual estricto: 1.500,00€/mes (Google 1.300€ + Meta máx. 200€; guardián cloud pausa Meta a 194€ o combinado a 1.480€).
+- M2 Warm Closer (4,00€/d): 5 públicos calientes (875 compradores históricos Shopify, Web 180d, IG 365d, FB Page 365d, Compradores Pixel 180d) en ES/GB/BE/DK/GR/DE/SE/NL/CH/IT/FR/PT con Catálogo Dinámico (Ad_R1) + Hero Costa Nova.
+- M4 IG Quality Followers (2,50€/d): Lookalike 1% compradores Shopify (excl. IG 90d) solo en Instagram con 3 fotos hero sin editar (Abeille, Costa Nova, Casa López) para seguidores de alta calidad.
 - Estética Westwing: cero descuentos y cero menciones de envío en anuncios.
 """
 
@@ -202,11 +202,17 @@ def handle_incoming_message(text, env):
     elif any(w in t for w in ["pausa", "pausar", "para", "parar", "apaga", "apagar", "pause", "stop"]):
         if "todo" in t or "all" in t or "meta" in t:
             try:
-                for mid in ["120252764624920646", "120252159334630646", "120252159334580646"]:
+                for mid in ["120253195692930646", "120252764624920646", "120252159334630646", "120252159334580646"]:
                     meta_set_status(env, mid, "PAUSED")
-                action_note = "Pausadas las campañas de Meta (M3, M2, M1)."
+                action_note = "Pausadas las campañas de Meta (M4, M3, M2, M1)."
             except Exception as e:
                 action_note = f"Error al pausar Meta: {e}"
+        elif "m4" in t or "follower" in t or "seguidor" in t or "instagram" in t:
+            try:
+                meta_set_status(env, "120253195692930646", "PAUSED")
+                action_note = "Pausada campaña M4 IG Quality Followers."
+            except Exception as e:
+                action_note = f"Error: {e}"
         elif "m3" in t or "advantage" in t:
             try:
                 meta_set_status(env, "120252764624920646", "PAUSED")
@@ -221,7 +227,13 @@ def handle_incoming_message(text, env):
                 action_note = f"Error: {e}"
 
     elif any(w in t for w in ["activa", "activar", "enciende", "reanuda", "resume"]):
-        if "m3" in t or "advantage" in t:
+        if "m4" in t or "follower" in t or "seguidor" in t or "instagram" in t:
+            try:
+                meta_set_status(env, "120253195692930646", "ACTIVE")
+                action_note = "Activada campaña M4 IG Quality Followers."
+            except Exception as e:
+                action_note = f"Error: {e}"
+        elif "m3" in t or "advantage" in t:
             try:
                 meta_set_status(env, "120252764624920646", "ACTIVE")
                 action_note = "Activada campaña M3 Advantage+."

@@ -34,7 +34,8 @@ def build_report():
     tot_spend = float(S.get("total_spend", 0))
     g_spend = float(S.get("google_spend", 0))
     m_spend = float(S.get("meta_spend", 0))
-    rem = max(0.0, 1000.0 - tot_spend)
+    rem = max(0.0, 1500.0 - tot_spend)
+    meta_rem = max(0.0, 200.0 - m_spend)
     net_sales = float(S.get("net_sales", 0))
     orders = int(S.get("orders", 0))
     mer = (net_sales / tot_spend) if tot_spend > 0 else 0.0
@@ -60,7 +61,7 @@ def build_report():
         sp = float(a.get("spend", 0))
         val = float(a.get("value", 0))
         r = (val / sp) if sp > 0 else 0.0
-        short = "M3 Advantage+" if "M3" in a["name"] else ("M2 Warm Retargeting" if "Retargeting" in a["name"] else a["name"][:22])
+        short = "M4 IG Followers" if "M4" in a["name"] else ("M2 Warm Closer" if "Retargeting" in a["name"] else ("M3 Advantage+" if "M3" in a["name"] else a["name"][:22]))
         m_lines.append(f"• <b>{short} ({a.get('daily_budget', 0):.1f}€/d):</b> {sp:.0f}€ → {val:.0f}€ ({r:.1f}x · {a.get('atc', 0)} ATC)")
 
     # Actionable alert ONLY if something actually needs attention
@@ -70,13 +71,13 @@ def build_report():
         conv = int(ad.get("conv", 0))
         if ad.get("status") == "ACTIVE" and sp >= 20.0 and conv == 0:
             alerts.append(f"⚠️ <b>Revisar:</b> {ad['name']} lleva {sp:.0f}€ sin compras.")
-    if days_left > 0 and (rem / days_left) < 28.0:
-        alerts.append(f"⚠️ <b>Ritmo gasto:</b> quedan {rem:.0f}€ para {days_left} días ({rem/days_left:.1f}€/día).")
+    if days_left > 0 and (meta_rem / days_left) < 6.0:
+        alerts.append(f"⚠️ <b>Ritmo Meta:</b> quedan {meta_rem:.0f}€ de 200€ para {days_left} días ({meta_rem/days_left:.1f}€/día).")
 
     lines = [
         f"🏛 <b>Nahia Home · Cierre {now.day} {mes}</b>",
         f"💰 <b>Mes:</b> {net_sales:,.0f}€ ({orders} ped.) · <b>MER {mer:.2f}x</b> <i>(obj. 10x)</i>",
-        f"💸 <b>Gasto:</b> {tot_spend:.0f}€ / 1.000€ <i>(quedan {rem:.0f}€ · {days_left}d)</i>",
+        f"💸 <b>Gasto:</b> {tot_spend:.0f}€ / 1.500€ <i>(Meta {m_spend:.0f}€/200€ · {days_left}d)</i>",
         f"📅 <b>Hoy:</b> {t_sales:.0f}€ ({t_orders} ped.) · gasto {t_spend:.1f}€",
         "",
         *g_lines,
